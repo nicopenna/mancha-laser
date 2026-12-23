@@ -77,6 +77,7 @@ a{color:var(--linea)}
   <div id="unirse"><input type="text" id="codigo" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" aria-label="Código de sala"><button class="bt b" id="bUnir">Entrar</button></div>
   <button class="bt b" id="bPractica">Practicar solo contra drones</button>
   <p class="chico">Jueguen en un lugar cerrado a la calle, sin escalones ni autos. Miren por dónde caminan y no le apunten a gente que no juega.</p>
+  <p class="chico">También está <a href="vj.html">Pampa Cósmica</a>, la versión para hacer visuales en vivo.</p>
   <div class="pie chico"><span>Visitas: <b id="visitas">sin dato</b></span><button class="bt b c" id="bAyuda">Cómo se juega</button></div>
  </div>
 </section>
@@ -4064,7 +4065,7 @@ $('caSi').onclick=()=>{enviar({t:'cartel',v:true});$('cartel').hidden=true};$('c
 
 /* ---------- Botones ---------- */
 $('nombre').value=leer('ml-nombre')||'';
-const link=()=>location.origin+location.pathname+location.search+'#sala='+R.cod;
+const link=()=>(location.protocol==='file:'?'https://nicopenna.github.io/mancha-laser/':location.origin+location.pathname+location.search)+'#sala='+R.cod;
 async function entrar(f){J.nombre=$('nombre').value.trim();if(!J.nombre){$('nombre').focus();return toast('Poné tu nombre primero.')}guardar('ml-nombre',J.nombre);audio();
  const bs=[$('bCrear'),$('bUnir'),$('bPractica')];bs.forEach(b=>b.disabled=true);const s=sensores();
  try{if(!await camara())toast(V.err==='NotAllowedError'?'Sin permiso de cámara no podés disparar. Habilitalo en el navegador y recargá.':'No pude abrir la cámara.',6000);await s;cargarVision();await f()}
